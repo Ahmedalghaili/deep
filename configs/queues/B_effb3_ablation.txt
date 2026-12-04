@@ -1,0 +1,23 @@
+# Phase B: one change at a time vs A_effb3_s0 (EfficientNet-B3, CE, medium aug, 40 ep)
+# imbalance handling
+B_wce_sqrt_s0     0 backbone=efficientnet_b3 class_weight=sqrt_inverse
+B_cbloss_s0       0 backbone=efficientnet_b3 class_weight=class_balanced
+B_focal_s0        0 backbone=efficientnet_b3 loss=focal
+B_sampler_s0      0 backbone=efficientnet_b3 sampler=weighted
+B_ordinal_s0      0 backbone=efficientnet_b3 head=ordinal
+# regularisation / overfitting (train acc reaches ~99%)
+B_ls01_s0         0 backbone=efficientnet_b3 label_smoothing=0.1
+B_augstrong_s0    0 backbone=efficientnet_b3 aug=strong
+B_mixup_s0        0 backbone=efficientnet_b3 mixup=0.4
+B_ep20_s0         0 backbone=efficientnet_b3 epochs=20
+# resolution (internal bilinear upscale of the 512 input)
+B_in768_s0        0 backbone=efficientnet_b3 in_size=768
+# Phase C: class-balanced loss (best Phase B change) on the other strong backbones
+C_convnextt_cb_s0  0 backbone=convnext_tiny lr=1e-4 class_weight=class_balanced
+C_effv2s_cb_s0     0 backbone=tf_efficientnetv2_s class_weight=class_balanced
+C_dense121_cb_s0   0 backbone=densenet121 class_weight=class_balanced
+C_convnexts_cb_s0  0 backbone=convnext_small lr=1e-4 class_weight=class_balanced
+# Phase D: combine the two changes that helped (class-balanced loss + label smoothing 0.1)
+D_effb3_cb_ls_s0      0 backbone=efficientnet_b3 class_weight=class_balanced label_smoothing=0.1
+D_convnextt_cb_ls_s0  0 backbone=convnext_tiny lr=1e-4 class_weight=class_balanced label_smoothing=0.1
+D_effv2s_cb_ls_s0     0 backbone=tf_efficientnetv2_s class_weight=class_balanced label_smoothing=0.1

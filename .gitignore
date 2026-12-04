@@ -1,0 +1,28 @@
+# data and large artefacts (not in the repo)
+train/
+val/
+train-*/
+idrid_data/
+cache/
+results/
+submission/
+reports/
+*.pt
+*.zip
+# keep only the single submitted model
+*.pth
+!idrid_model.pth
+# environments and caches
+.venv*/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# course material
+DL competition 2026.pdf
+README_course.md
+train.py
+train.ipynb
+install.sh
+name.txt
+description.txt
+idrid_model_export_report.json

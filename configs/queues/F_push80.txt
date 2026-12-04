@@ -1,0 +1,14 @@
+# Phase F: push past 80% val. Ben Graham preprocessing (inside the model), stronger pretrained weights
+# (Noisy-Student EfficientNet, ImageNet-21k EfficientNetV2/ConvNeXt), extra seeds for ensemble diversity.
+F_ben_sampler_s0       0 backbone=efficientnet_b3 sampler=weighted preproc=ben
+F_ns_sampler_s0        0 backbone=tf_efficientnet_b3.ns_jft_in1k sampler=weighted
+F_ben_cb_s0            0 backbone=efficientnet_b3 class_weight=class_balanced preproc=ben
+F_ns_cb_s0             0 backbone=tf_efficientnet_b3.ns_jft_in1k class_weight=class_balanced
+F_ben_ls_s0            0 backbone=efficientnet_b3 label_smoothing=0.1 preproc=ben
+F_ns_ben_sampler_s0    0 backbone=tf_efficientnet_b3.ns_jft_in1k sampler=weighted preproc=ben
+F_v2s21k_sampler_s0    0 backbone=tf_efficientnetv2_s.in21k_ft_in1k sampler=weighted
+F_cnxt22k_sampler_s0   0 backbone=convnext_tiny.fb_in22k_ft_in1k lr=1e-4 sampler=weighted
+F_ns_ls_s0             0 backbone=tf_efficientnet_b3.ns_jft_in1k label_smoothing=0.1
+B_sampler_s3           3 backbone=efficientnet_b3 sampler=weighted
+B_ls01_s2              2 backbone=efficientnet_b3 label_smoothing=0.1
+B_sampler_s4           4 backbone=efficientnet_b3 sampler=weighted

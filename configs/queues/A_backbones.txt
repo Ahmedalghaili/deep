@@ -1,0 +1,11 @@
+# Phase A: backbone screen. Same recipe (CE, no imbalance handling, medium aug, 40 ep, AdamW 2e-4, EMA)
+A_effb3_s0      0 backbone=efficientnet_b3
+A_effb3_s1      1 backbone=efficientnet_b3
+A_effv2s_s0     0 backbone=tf_efficientnetv2_s
+A_effv2s_s1     1 backbone=tf_efficientnetv2_s
+A_convnextt_s0  0 backbone=convnext_tiny lr=1e-4
+A_convnextt_s1  1 backbone=convnext_tiny lr=1e-4
+A_dense121_s0   0 backbone=densenet121
+A_dense121_s1   1 backbone=densenet121
+A_resnet50_s0   0 backbone=resnet50
+A_resnet50_s1   1 backbone=resnet50

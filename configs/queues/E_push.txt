@@ -1,0 +1,12 @@
+# Phase E: push accuracy. Higher resolution / bigger model, recipe combinations, extra ensemble members.
+E_effb3_cb_768_s0      0 backbone=efficientnet_b3 class_weight=class_balanced in_size=768 batch_size=8 lr=1.4e-4
+E_effb4_cb_s0          0 backbone=efficientnet_b4 class_weight=class_balanced batch_size=8 lr=1.4e-4
+E_effb3_sampler_ls_s0  0 backbone=efficientnet_b3 sampler=weighted label_smoothing=0.1
+E_effb3_cb_augs_s0     0 backbone=efficientnet_b3 class_weight=class_balanced aug=strong
+E_effv2s_sampler_s0    0 backbone=tf_efficientnetv2_s sampler=weighted
+# extra seeds of the three best recipes (ensemble members only)
+B_sampler_s1           1 backbone=efficientnet_b3 sampler=weighted
+B_cbloss_s1            1 backbone=efficientnet_b3 class_weight=class_balanced
+B_ls01_s1              1 backbone=efficientnet_b3 label_smoothing=0.1
+B_sampler_s2           2 backbone=efficientnet_b3 sampler=weighted
+B_cbloss_s2            2 backbone=efficientnet_b3 class_weight=class_balanced
