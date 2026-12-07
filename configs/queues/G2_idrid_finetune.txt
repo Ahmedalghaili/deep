@@ -1,0 +1,6 @@
+# Phase G stage 2: fine-tune the stage-1 models on IDRiD train only (same recipe family as before, lower lr).
+G2_ns_ft_s0      0 backbone=tf_efficientnet_b3.ns_jft_in1k init=results/runs/G1_ns_ext_s0/best_ema.pt sampler=weighted lr=1e-4 epochs=30
+G2_ns_ft_ls_s0   0 backbone=tf_efficientnet_b3.ns_jft_in1k init=results/runs/G1_ns_ext_s0/best_ema.pt sampler=weighted label_smoothing=0.1 lr=5e-5 epochs=30
+G2_cnxt_ft_s0    0 backbone=convnext_tiny init=results/runs/G1_cnxt_ext_s0/best_ema.pt sampler=weighted lr=5e-5 epochs=30
+G2_cnxt_ft_cb_s0 0 backbone=convnext_tiny init=results/runs/G1_cnxt_ext_s0/best_ema.pt class_weight=class_balanced label_smoothing=0.1 lr=5e-5 epochs=30
+G2_r50_ft_s0     0 backbone=resnet50 init=results/runs/G1_r50_ext_s0/best_ema.pt sampler=weighted lr=1e-4 epochs=30

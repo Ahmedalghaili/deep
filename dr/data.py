@@ -87,3 +87,52 @@ class CachedDataset(Dataset):
             x = self.aug(x)
         x = self.norm(x.float() / 255.0)
         return x, self.y[i]
+
+
+# ---------------------------------------------------------------- external data
+EXT_CACHE = os.environ.get("DR_EXT_CACHE", os.path.join(os.path.dirname(ROOT), "external_data", "cache"))
+
+
+def _thumbs_from_cache(c):
+    import torch.nn.functional as Fn
+    g = c["images"].float().mean(1, keepdim=True)
+    return Fn.interpolate(g, size=(32, 32), mode="area").squeeze(1).numpy()
+
+
+def load_external(src, split, idrid_caches=(), dup_thr=0.97):
+    """Return (memmap images [N,3,512,512] uint8, labels tensor, kept indices) for one source/split.
+    Images that look like any IDRiD train/val image are dropped: 32x32 grey thumbnails, minus the mean
+    thumbnail (removes the shared round-fundus shape), correlation > dup_thr."""
+    meta = json.load(open(os.path.join(EXT_CACHE, f"{src}_meta.json")))
+    x = np.load(os.path.join(EXT_CACHE, f"{src}_512.npy"), mmap_mode="r")
+    keep = np.array([i for i, s in enumerate(meta["split"]) if s == split])
+    if idrid_caches and len(keep):
+        def z(a):
+            a = a.reshape(len(a), -1).astype(np.float32)
+            a -= a.mean(1, keepdims=True)
+            return a / (np.linalg.norm(a, axis=1, keepdims=True) + 1e-6)
+        ext = np.load(os.path.join(EXT_CACHE, f"{src}_thumbs.npy"))[keep].astype(np.float32)
+        ref = np.concatenate([_thumbs_from_cache(c) for c in idrid_caches]).astype(np.float32)
+        mean = np.concatenate([ext, ref]).mean(0)
+        ext, ref = z(ext - mean), z(ref - mean)
+        mx = np.concatenate([(ext[i:i + 4096] @ ref.T).max(1) for i in range(0, len(ext), 4096)])
+        if (mx > dup_thr).any():
+            print(f"  {src}/{split}: dropped {(mx > dup_thr).sum()} near-duplicates of IDRiD images")
+        keep = keep[mx <= dup_thr]
+    labels = torch.tensor([meta["labels"][i] for i in keep])
+    return x, labels, keep
+
+
+class MemmapDataset(Dataset):
+    def __init__(self, x, labels, idx, aug=None):
+        self.x, self.y, self.idx, self.aug = x, labels, idx, aug
+        self.norm = v2.Normalize(MEAN, STD)
+
+    def __len__(self):
+        return len(self.idx)
+
+    def __getitem__(self, i):
+        x = torch.from_numpy(np.array(self.x[self.idx[i]]))
+        if self.aug is not None:
+            x = self.aug(x)
+        return self.norm(x.float() / 255.0), self.y[i]

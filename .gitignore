@@ -20,9 +20,9 @@ __pycache__/
 # course material
 DL competition 2026.pdf
 README_course.md
-train.py
-train.ipynb
-install.sh
+/train.py
+/train.ipynb
+/install.sh
 name.txt
 description.txt
 idrid_model_export_report.json

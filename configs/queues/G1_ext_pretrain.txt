@@ -1,0 +1,5 @@
+# Phase G stage 1: pretrain on external DR data (APTOS train 80%, Messidor-2 — the two closest to IDRiD) + IDRiD train.
+# APTOS 20% hold-out is never trained on. Near-duplicates of IDRiD train/val are dropped automatically.
+G1_ns_ext_s0     0 backbone=tf_efficientnet_b3.ns_jft_in1k ext_sources=aptos,messidor2 sampler=weighted label_smoothing=0.1 epochs=15 warmup_epochs=1
+G1_cnxt_ext_s0   0 backbone=convnext_tiny lr=1e-4 ext_sources=aptos,messidor2 sampler=weighted label_smoothing=0.1 epochs=15 warmup_epochs=1
+G1_r50_ext_s0    0 backbone=resnet50 ext_sources=aptos,messidor2 sampler=weighted label_smoothing=0.1 epochs=15 warmup_epochs=1
